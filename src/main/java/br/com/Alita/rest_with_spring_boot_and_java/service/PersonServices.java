@@ -4,13 +4,14 @@ package br.com.Alita.rest_with_spring_boot_and_java.service;
 import br.com.Alita.rest_with_spring_boot_and_java.exception.ResourceNotFoundException;
 import br.com.Alita.rest_with_spring_boot_and_java.model.Person;
 import br.com.Alita.rest_with_spring_boot_and_java.repository.PersonRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.logging.Logger;
+
 
 @Service
 public class PersonServices {
@@ -20,7 +21,8 @@ public class PersonServices {
 	@Autowired
     PersonRepository repository;
 
-    private Logger logger = Logger.getLogger(PersonServices.class.getName());
+	private Logger logger = LoggerFactory.getLogger(PersonServices.class.getName());
+
 
 	public  List<Person> findAll(){
 		logger.info("Finding all People!");
