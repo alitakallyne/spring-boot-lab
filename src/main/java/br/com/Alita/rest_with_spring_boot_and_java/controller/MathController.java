@@ -1,5 +1,5 @@
 package br.com.Alita.rest_with_spring_boot_and_java.controller;
-
+/*
 import br.com.Alita.rest_with_spring_boot_and_java.exception.UnsupportedMathOperationException;
 import br.com.Alita.rest_with_spring_boot_and_java.math.NumberConverter;
 import br.com.Alita.rest_with_spring_boot_and_java.math.SimpleMath;
@@ -77,4 +77,4 @@ public class MathController {
             throw new UnsupportedMathOperationException("Please set a numeric value!");
         return math.squareRoot(NumberConverter.convertToDouble(number));
     }
-}
+}*/

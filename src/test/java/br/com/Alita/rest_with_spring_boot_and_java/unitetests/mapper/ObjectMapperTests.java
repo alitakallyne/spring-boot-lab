@@ -1,6 +1,6 @@
 package br.com.Alita.rest_with_spring_boot_and_java.unitetests.mapper;
 
-import br.com.Alita.rest_with_spring_boot_and_java.data.dto.PersonDto;
+import br.com.Alita.rest_with_spring_boot_and_java.data.dto.v2.PersonDtoV2;
 import br.com.Alita.rest_with_spring_boot_and_java.model.Person;
 import br.com.Alita.rest_with_spring_boot_and_java.unitetests.mapper.mocks.MockPerson;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,7 +22,7 @@ public class ObjectMapperTests {
 
     @Test
     public void parseEntityToDTOTest() {
-        PersonDto output = parseObject(inputObject.mockEntity(), PersonDto.class);
+        PersonDtoV2 output = parseObject(inputObject.mockEntity(), PersonDtoV2.class);
         assertEquals(Long.valueOf(0L), output.getId());
         assertEquals("First Name Test0", output.getFirstName());
         assertEquals("Last Name Test0", output.getLastName());
@@ -32,8 +32,8 @@ public class ObjectMapperTests {
 
     @Test
     public void parseEntityListToDTOListTest() {
-        List<PersonDto> outputList = parseListObjects(inputObject.mockEntityList(), PersonDto.class);
-        PersonDto outputZero = outputList.get(0);
+        List<PersonDtoV2> outputList = parseListObjects(inputObject.mockEntityList(), PersonDtoV2.class);
+        PersonDtoV2 outputZero = outputList.get(0);
 
         assertEquals(Long.valueOf(0L), outputZero.getId());
         assertEquals("First Name Test0", outputZero.getFirstName());
@@ -41,7 +41,7 @@ public class ObjectMapperTests {
         assertEquals("Address Test0", outputZero.getAddress());
         assertEquals("Male", outputZero.getGender());
 
-        PersonDto outputSeven = outputList.get(7);
+        PersonDtoV2 outputSeven = outputList.get(7);
 
         assertEquals(Long.valueOf(7L), outputSeven.getId());
         assertEquals("First Name Test7", outputSeven.getFirstName());
@@ -49,7 +49,7 @@ public class ObjectMapperTests {
         assertEquals("Address Test7", outputSeven.getAddress());
         assertEquals("Female", outputSeven.getGender());
 
-        PersonDto outputTwelve = outputList.get(12);
+        PersonDtoV2 outputTwelve = outputList.get(12);
 
         assertEquals(Long.valueOf(12L), outputTwelve.getId());
         assertEquals("First Name Test12", outputTwelve.getFirstName());

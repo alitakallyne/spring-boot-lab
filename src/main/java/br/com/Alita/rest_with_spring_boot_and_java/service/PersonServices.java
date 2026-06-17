@@ -1,9 +1,11 @@
 package br.com.Alita.rest_with_spring_boot_and_java.service;
 
 
-import br.com.Alita.rest_with_spring_boot_and_java.data.dto.PersonDto;
+import br.com.Alita.rest_with_spring_boot_and_java.data.dto.v1.PersonDto;
+import br.com.Alita.rest_with_spring_boot_and_java.data.dto.v2.PersonDtoV2;
 import br.com.Alita.rest_with_spring_boot_and_java.exception.ResourceNotFoundException;
 
+import br.com.Alita.rest_with_spring_boot_and_java.mapper.custom.PersonMapper;
 import br.com.Alita.rest_with_spring_boot_and_java.model.Person;
 import br.com.Alita.rest_with_spring_boot_and_java.repository.PersonRepository;
 import org.slf4j.Logger;
@@ -26,12 +28,15 @@ public class PersonServices {
 	@Autowired
     PersonRepository repository;
 
+	@Autowired
+	PersonMapper converter;
+
 	private Logger logger = LoggerFactory.getLogger(PersonServices.class.getName());
 
 
 	public  List<PersonDto> findAll(){
 		logger.info("Finding all People!");
-		return  parseListObjects(repository.findAll(),PersonDto.class);
+		return  parseListObjects(repository.findAll(), PersonDto.class);
 	}
 
 	public PersonDto findById(Long id) {
@@ -39,18 +44,29 @@ public class PersonServices {
 
 		var entity =   repository.findById(id)
 				.orElseThrow(() ->new  ResourceNotFoundException("No records found for this ID"));
-		return parseObject(entity,PersonDto.class);
+		return parseObject(entity, PersonDto.class);
 	}
 
 
-	public  PersonDto create(PersonDto person){
+	public PersonDto create(PersonDto person) {
+
 		logger.info("Creating one Person!");
-		var entity = parseObject(person,Person.class);
-		return  parseObject(repository.save(entity),PersonDto.class);
+		var entity = parseObject(person, Person.class);
+
+		return parseObject(repository.save(entity), PersonDto.class);
+	}
+
+	public PersonDtoV2 createV2(PersonDtoV2 person) {
+
+		logger.info("Creating one Person V2!");
+		var entity = converter.convertDTOtoEntity(person);
+
+		return converter.convertEntityToDTO(repository.save(entity));
 	}
 
 
-	public  PersonDto update(PersonDto person){
+
+	public PersonDto update(PersonDto person){
 		logger.info("Updating one Person!");
 
 		Person entity = repository.findById(person.getId())
@@ -61,7 +77,7 @@ public class PersonServices {
 		entity.setAddress(person.getAddress());
 		entity.setGender(person.getGender());
 
-		return parseObject(repository.save(entity),PersonDto.class);
+		return parseObject(repository.save(entity), PersonDto.class);
 	}
 
 	public void delete(Long id) {

@@ -1,4 +1,4 @@
-package br.com.Alita.rest_with_spring_boot_and_java.math;
+/*package br.com.Alita.rest_with_spring_boot_and_java.math;
 
 
 import br.com.Alita.rest_with_spring_boot_and_java.exception.UnsupportedMathOperationException;
@@ -18,4 +18,4 @@ public class NumberConverter {
         String number = strNumber.replace(",", "."); // R$ 5,00 USD 5.00
         return number.matches("[-+]?[0-9]*\\.?[0-9]+");
     }
-}
+}*/
