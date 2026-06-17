@@ -1,5 +1,6 @@
 package br.com.Alita.rest_with_spring_boot_and_java.controller;
 
+import br.com.Alita.rest_with_spring_boot_and_java.data.dto.PersonDto;
 import br.com.Alita.rest_with_spring_boot_and_java.service.PersonServices;
 import br.com.Alita.rest_with_spring_boot_and_java.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,14 +19,14 @@ public class PersonController {
     private PersonServices service;
 
       @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<Person> findAll() {
+    public List<PersonDto> findAll() {
         return service.findAll();
     }
 
     @GetMapping(value = "/{id}",
             produces = MediaType.APPLICATION_JSON_VALUE
     )
-    public Person findById(@PathVariable("id") Long id) {
+    public PersonDto findById(@PathVariable("id") Long id) {
         return service.findById(id);
     }
 
@@ -33,7 +34,7 @@ public class PersonController {
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE
     )
-    public Person create(@RequestBody Person person) {
+    public PersonDto create(@RequestBody PersonDto person) {
         return service.create(person);
     }
 
@@ -43,7 +44,7 @@ public class PersonController {
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE
     )
-    public Person update(@RequestBody Person person) {
+    public PersonDto update(@RequestBody PersonDto person) {
         return service.update(person);
     }
 
