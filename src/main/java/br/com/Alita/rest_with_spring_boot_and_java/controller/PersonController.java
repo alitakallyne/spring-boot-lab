@@ -1,8 +1,8 @@
 package br.com.Alita.rest_with_spring_boot_and_java.controller;
 
-import br.com.Alita.rest_with_spring_boot_and_java.data.dto.PersonDto;
+import br.com.Alita.rest_with_spring_boot_and_java.data.dto.v1.PersonDto;
+import br.com.Alita.rest_with_spring_boot_and_java.data.dto.v2.PersonDtoV2;
 import br.com.Alita.rest_with_spring_boot_and_java.service.PersonServices;
-import br.com.Alita.rest_with_spring_boot_and_java.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -38,6 +38,14 @@ public class PersonController {
         return service.create(person);
     }
 
+
+    @PostMapping(value = "/v2",
+            consumes = MediaType.APPLICATION_JSON_VALUE,
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    public PersonDtoV2 create(@RequestBody PersonDtoV2 person) {
+        return service.createV2(person);
+    }
 
 
     @PutMapping(
