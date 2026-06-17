@@ -1,7 +1,9 @@
 package br.com.Alita.rest_with_spring_boot_and_java.service;
 
 
+import br.com.Alita.rest_with_spring_boot_and_java.data.dto.PersonDto;
 import br.com.Alita.rest_with_spring_boot_and_java.exception.ResourceNotFoundException;
+
 import br.com.Alita.rest_with_spring_boot_and_java.model.Person;
 import br.com.Alita.rest_with_spring_boot_and_java.repository.PersonRepository;
 import org.slf4j.Logger;
@@ -11,6 +13,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
+
+import static br.com.Alita.rest_with_spring_boot_and_java.mapper.ObjectMapper.parseListObjects;
+import static br.com.Alita.rest_with_spring_boot_and_java.mapper.ObjectMapper.parseObject;
 
 
 @Service
@@ -24,27 +29,28 @@ public class PersonServices {
 	private Logger logger = LoggerFactory.getLogger(PersonServices.class.getName());
 
 
-	public  List<Person> findAll(){
+	public  List<PersonDto> findAll(){
 		logger.info("Finding all People!");
-		return repository.findAll();
+		return  parseListObjects(repository.findAll(),PersonDto.class);
 	}
 
-	public Person findById(Long id) {
+	public PersonDto findById(Long id) {
 	logger.info("Finding one Person!");
 
-		return  repository.findById(id)
+		var entity =   repository.findById(id)
 				.orElseThrow(() ->new  ResourceNotFoundException("No records found for this ID"));
+		return parseObject(entity,PersonDto.class);
 	}
 
 
-	public  Person create(Person person){
+	public  PersonDto create(PersonDto person){
 		logger.info("Creating one Person!");
-
-		return repository.save(person);
+		var entity = parseObject(person,Person.class);
+		return  parseObject(repository.save(entity),PersonDto.class);
 	}
 
 
-	public  Person update(Person person){
+	public  PersonDto update(PersonDto person){
 		logger.info("Updating one Person!");
 
 		Person entity = repository.findById(person.getId())
@@ -55,7 +61,7 @@ public class PersonServices {
 		entity.setAddress(person.getAddress());
 		entity.setGender(person.getGender());
 
-		return repository.save(person);
+		return parseObject(repository.save(entity),PersonDto.class);
 	}
 
 	public void delete(Long id) {
