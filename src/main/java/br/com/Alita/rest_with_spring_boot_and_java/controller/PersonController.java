@@ -1,7 +1,6 @@
 package br.com.Alita.rest_with_spring_boot_and_java.controller;
 
-import br.com.Alita.rest_with_spring_boot_and_java.data.dto.v1.PersonDto;
-import br.com.Alita.rest_with_spring_boot_and_java.data.dto.v2.PersonDtoV2;
+import br.com.Alita.rest_with_spring_boot_and_java.data.dto.PersonDto;
 import br.com.Alita.rest_with_spring_boot_and_java.service.PersonServices;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -9,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
+import java.util.Date;
 import java.util.List;
 
 @RestController
@@ -27,9 +27,14 @@ public class PersonController {
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     public PersonDto findById(@PathVariable("id") Long id) {
-        return service.findById(id);
+        var person = service.findById(id);
+        person.setBirthDay(new Date());
+        // person.setPhoneNumber("+55 (34) 98765-4321");
+        person.setPhoneNumber("");
+        person.setLastName(null);
+        person.setSensitiveData("Foo Bar");
+        return person;
     }
-
     @PostMapping(
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE
@@ -39,13 +44,6 @@ public class PersonController {
     }
 
 
-    @PostMapping(value = "/v2",
-            consumes = MediaType.APPLICATION_JSON_VALUE,
-            produces = MediaType.APPLICATION_JSON_VALUE
-    )
-    public PersonDtoV2 create(@RequestBody PersonDtoV2 person) {
-        return service.createV2(person);
-    }
 
 
     @PutMapping(

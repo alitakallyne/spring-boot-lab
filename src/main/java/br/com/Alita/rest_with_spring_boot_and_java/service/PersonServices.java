@@ -1,11 +1,10 @@
 package br.com.Alita.rest_with_spring_boot_and_java.service;
 
 
-import br.com.Alita.rest_with_spring_boot_and_java.data.dto.v1.PersonDto;
-import br.com.Alita.rest_with_spring_boot_and_java.data.dto.v2.PersonDtoV2;
+import br.com.Alita.rest_with_spring_boot_and_java.data.dto.PersonDto;
 import br.com.Alita.rest_with_spring_boot_and_java.exception.ResourceNotFoundException;
 
-import br.com.Alita.rest_with_spring_boot_and_java.mapper.custom.PersonMapper;
+
 import br.com.Alita.rest_with_spring_boot_and_java.model.Person;
 import br.com.Alita.rest_with_spring_boot_and_java.repository.PersonRepository;
 import org.slf4j.Logger;
@@ -27,9 +26,6 @@ public class PersonServices {
 
 	@Autowired
     PersonRepository repository;
-
-	@Autowired
-	PersonMapper converter;
 
 	private Logger logger = LoggerFactory.getLogger(PersonServices.class.getName());
 
@@ -55,16 +51,6 @@ public class PersonServices {
 
 		return parseObject(repository.save(entity), PersonDto.class);
 	}
-
-	public PersonDtoV2 createV2(PersonDtoV2 person) {
-
-		logger.info("Creating one Person V2!");
-		var entity = converter.convertDTOtoEntity(person);
-
-		return converter.convertEntityToDTO(repository.save(entity));
-	}
-
-
 
 	public PersonDto update(PersonDto person){
 		logger.info("Updating one Person!");
