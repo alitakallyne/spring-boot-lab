@@ -1,6 +1,7 @@
 package br.com.Alita.rest_with_spring_boot_and_java.unitetests.mapper.mocks;
 
-import br.com.Alita.rest_with_spring_boot_and_java.data.dto.v2.PersonDtoV2;
+import br.com.Alita.rest_with_spring_boot_and_java.data.*;
+import br.com.Alita.rest_with_spring_boot_and_java.data.dto.PersonDto;
 import br.com.Alita.rest_with_spring_boot_and_java.model.Person;
 
 import java.util.ArrayList;
@@ -11,8 +12,8 @@ public class MockPerson {
         return mockEntity(0);
     }
 
-    public PersonDtoV2 mockDTO() {
-        return mockDTO(0);
+    public PersonDto mockDTO() {
+        return mockDTO();
     }
 
     public List<Person> mockEntityList() {
@@ -23,10 +24,10 @@ public class MockPerson {
         return persons;
     }
 
-    public List<PersonDtoV2> mockDTOList() {
-        List<PersonDtoV2> persons = new ArrayList<>();
+    public List<PersonDto> mockDTOList() {
+        List<PersonDto> persons = new ArrayList<>();
         for (int i = 0; i < 14; i++) {
-            persons.add(mockDTO(i));
+            persons.add(mockDTO());
         }
         return persons;
     }
@@ -41,7 +42,7 @@ public class MockPerson {
         return person;
     }
 
-    public PersonDtoV2 mockDTO(Integer number) {
+   /* public PersonDto mockDTO(Integer number) {
         PersonDtoV2 person = new PersonDtoV2();
         person.setAddress("Address Test" + number);
         person.setFirstName("First Name Test" + number);
@@ -49,5 +50,5 @@ public class MockPerson {
         person.setId(number.longValue());
         person.setLastName("Last Name Test" + number);
         return person;
-    }
+    }*/
 }
