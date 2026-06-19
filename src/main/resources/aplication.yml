@@ -1,6 +1,6 @@
 spring:
   application:
-    name: rest-with-spring-boot-and-java-erudio
+    name: rest-with-spring-boot-and-java
   datasource:
     datasource:
       url: jdbc:h2:mem:testdb

@@ -1,11 +1,12 @@
 package br.com.Alita.rest_with_spring_boot_and_java.data.dto;
 
 
+import org.springframework.hateoas.RepresentationModel;
+
 import java.io.Serializable;
-import java.util.Date;
 import java.util.Objects;
 
-public class PersonDto implements Serializable {
+public class PersonDto extends RepresentationModel<PersonDto> implements Serializable {
 
     private static final long serialVersionUID = 1L;
 

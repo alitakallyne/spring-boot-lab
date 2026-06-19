@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: rest-with-spring-boot-and-java
+  datasource:
+    datasource:
+      url: jdbc:h2:mem:testdb
+      driver-class-name: org.h2.Driver
+      username: sa
+      password: 123456
+
+      h2:
+        console:
+          enabled: true
+          path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+    show-sql: false
+    open-in-view: false
+  logging:
+    level:
+      # root: WARN
+      br.com.Alita: DEBUG
