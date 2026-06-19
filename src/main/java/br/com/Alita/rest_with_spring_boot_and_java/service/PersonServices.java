@@ -1,7 +1,9 @@
 package br.com.Alita.rest_with_spring_boot_and_java.service;
 
 
+import br.com.Alita.rest_with_spring_boot_and_java.controller.PersonController;
 import br.com.Alita.rest_with_spring_boot_and_java.data.dto.PersonDto;
+import br.com.Alita.rest_with_spring_boot_and_java.exception.RequiredObjectIsNullException;
 import br.com.Alita.rest_with_spring_boot_and_java.exception.ResourceNotFoundException;
 
 
@@ -17,7 +19,8 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import static br.com.Alita.rest_with_spring_boot_and_java.mapper.ObjectMapper.parseListObjects;
 import static br.com.Alita.rest_with_spring_boot_and_java.mapper.ObjectMapper.parseObject;
-
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 @Service
 public class PersonServices {
@@ -30,9 +33,11 @@ public class PersonServices {
 	private Logger logger = LoggerFactory.getLogger(PersonServices.class.getName());
 
 
-	public  List<PersonDto> findAll(){
+	public  List<PersonDto> findAll() {
 		logger.info("Finding all People!");
-		return  parseListObjects(repository.findAll(), PersonDto.class);
+		var persons = parseListObjects(repository.findAll(), PersonDto.class);
+		persons.forEach(this::addHateoasLinks);
+		return persons;
 	}
 
 	public PersonDto findById(Long id) {
@@ -40,19 +45,29 @@ public class PersonServices {
 
 		var entity =   repository.findById(id)
 				.orElseThrow(() ->new  ResourceNotFoundException("No records found for this ID"));
-		return parseObject(entity, PersonDto.class);
+
+
+		var dto = parseObject(entity, PersonDto.class);
+		addHateoasLinks(dto);
+		return  dto;
 	}
 
 
 	public PersonDto create(PersonDto person) {
 
+		if (person == null) throw new RequiredObjectIsNullException();
+
 		logger.info("Creating one Person!");
 		var entity = parseObject(person, Person.class);
 
-		return parseObject(repository.save(entity), PersonDto.class);
+		var dto = parseObject(repository.save(entity), PersonDto.class);
+		addHateoasLinks(dto);
+		return dto;
 	}
 
 	public PersonDto update(PersonDto person){
+		if (person == null) throw new RequiredObjectIsNullException();
+
 		logger.info("Updating one Person!");
 
 		Person entity = repository.findById(person.getId())
@@ -63,7 +78,9 @@ public class PersonServices {
 		entity.setAddress(person.getAddress());
 		entity.setGender(person.getGender());
 
-		return parseObject(repository.save(entity), PersonDto.class);
+		var dto = parseObject(repository.save(entity), PersonDto.class);
+		addHateoasLinks(dto);
+		return dto;
 	}
 
 	public void delete(Long id) {
@@ -74,6 +91,14 @@ public class PersonServices {
 				.orElseThrow(() ->new  ResourceNotFoundException("No records found for this ID"));
 
 		repository.delete(entity);
+	}
+
+	private void addHateoasLinks(PersonDto dto) {
+		dto.add(linkTo(methodOn(PersonController.class).findById(dto.getId())).withSelfRel().withType("GET"));
+		dto.add(linkTo(methodOn(PersonController.class).findAll()).withRel("findAll").withType("GET"));
+		dto.add(linkTo(methodOn(PersonController.class).create(dto)).withRel("create").withType("POST"));
+		dto.add(linkTo(methodOn(PersonController.class).update(dto)).withRel("update").withType("PUT"));
+		dto.add(linkTo(methodOn(PersonController.class).delete(dto.getId())).withRel("delete").withType("DELETE"));
 	}
 }
 
