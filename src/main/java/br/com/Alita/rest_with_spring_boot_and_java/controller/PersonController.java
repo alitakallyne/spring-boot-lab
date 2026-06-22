@@ -1,5 +1,6 @@
 package br.com.Alita.rest_with_spring_boot_and_java.controller;
 
+import br.com.Alita.rest_with_spring_boot_and_java.controller.docs.PersonControllerDocs;
 import br.com.Alita.rest_with_spring_boot_and_java.data.dto.PersonDto;
 import br.com.Alita.rest_with_spring_boot_and_java.service.PersonServices;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,7 +12,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("api/person/v1")
-public class PersonController {
+public class PersonController implements PersonControllerDocs {
 
     @Autowired
     private PersonServices service;
