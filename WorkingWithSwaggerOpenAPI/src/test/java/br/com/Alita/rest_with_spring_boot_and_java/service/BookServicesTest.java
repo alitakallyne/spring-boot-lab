@@ -4,7 +4,7 @@ import br.com.Alita.rest_with_spring_boot_and_java.data.dto.BookDTO;
 import br.com.Alita.rest_with_spring_boot_and_java.exception.RequiredObjectIsNullException;
 import br.com.Alita.rest_with_spring_boot_and_java.model.Book;
 import br.com.Alita.rest_with_spring_boot_and_java.repository.BookRepository;
-import br.com.Alita.rest_with_spring_boot_and_java.unitetests.mapper.mocks.MockBook;
+import br.com.Alita.rest_with_spring_boot_and_java.integrationtests.mapper.mocks.MockBook;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;

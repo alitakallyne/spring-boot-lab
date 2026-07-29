@@ -1,4 +1,4 @@
-package br.com.Alita.rest_with_spring_boot_and_java.unitetests.mapper.mocks;
+package br.com.Alita.rest_with_spring_boot_and_java.integrationtests.mapper.mocks;
 
 import br.com.Alita.rest_with_spring_boot_and_java.data.dto.v2.PersonDtoV2;
 import br.com.Alita.rest_with_spring_boot_and_java.model.Person;

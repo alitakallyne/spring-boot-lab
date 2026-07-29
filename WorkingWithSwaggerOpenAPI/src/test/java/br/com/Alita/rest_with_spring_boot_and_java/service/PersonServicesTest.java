@@ -4,7 +4,7 @@ import br.com.Alita.rest_with_spring_boot_and_java.data.dto.PersonDto;
 import br.com.Alita.rest_with_spring_boot_and_java.exception.RequiredObjectIsNullException;
 import br.com.Alita.rest_with_spring_boot_and_java.model.Person;
 import br.com.Alita.rest_with_spring_boot_and_java.repository.PersonRepository;
-import br.com.Alita.rest_with_spring_boot_and_java.unitetests.mapper.mocks.MockPerson;
+import br.com.Alita.rest_with_spring_boot_and_java.integrationtests.mapper.mocks.MockPerson;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
